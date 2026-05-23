@@ -52,26 +52,7 @@ The interesting part was getting the TSP planner and the reactive obstacle avoid
 
 ## System Architecture
 
-```
-User input (table numbers)
-        │
-        ▼
-TSP solver — brute-force all permutations, pick shortest
-        │
-        ▼
-Waypoint queue  [(x₁, y₁, T1), (x₂, y₂, T2), ..., (0, 0, HOME)]
-        │
-        ▼
-Control loop @ 20 Hz
-    ├── LiDAR front check
-    │     ├── Clear  →  Go-to-Goal  (proportional v, ω)
-    │     └── Blocked → BYPASS state machine
-    │               ├── TURN: rotate toward side with more free space
-    │               └── FORWARD: arc past obstacle; check clear-count to exit
-    │
-    └── Arrival check
-          └── SERVING state → stop, wait for IMU tap → pop next goal
-```
+![Architecture](assets/architecture.png)
 
 ---
 
