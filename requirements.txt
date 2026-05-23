@@ -1,0 +1,13 @@
+# This project runs as a ROS2 node. No pip packages beyond the standard library
+# are required — all imports are either Python stdlib or bundled with ROS2.
+#
+# Runtime requirements:
+#   - ROS2 Humble (or later): https://docs.ros.org/en/humble/Installation.html
+#   - Python 3.10+
+#   - rclpy          (installed with ROS2)
+#   - nav_msgs       (installed with ROS2)
+#   - sensor_msgs    (installed with ROS2)
+#   - geometry_msgs  (installed with ROS2)
+#
+# Python stdlib used (no install needed):
+#   math, time, itertools, threading
