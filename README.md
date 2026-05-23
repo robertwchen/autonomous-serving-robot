@@ -2,6 +2,8 @@
 
 > ROS2 TurtleBot serving robot with TSP route optimization, LiDAR obstacle avoidance, and return-to-origin navigation.
 
+Built as a personal project for my Autonomous Mobile Robots course at UVA.
+
 ---
 
 ## Overview
@@ -114,12 +116,15 @@ The robot navigated to each table in TSP-optimal order, encountered obstacles on
 
 ## What I Learned
 
-- How ROS2 node structure actually works in practice — timers, QoS profiles, spinning in a separate thread so the main thread can block on user input
-- Why locking a local coordinate frame at startup matters: using raw odometry for table coordinates would break the moment the robot boots in a different physical position
-- How much raw LiDAR data needs cleaning — NaN, inf, and sub-3cm values have to be sanitized before any obstacle logic runs
-- Reactive avoidance is fragile without hysteresis and clear-count logic; the robot oscillates aggressively without both
-- Sim-to-real gap is real: gains and thresholds that work in simulation reliably need retuning on hardware, even for the same robot model
-- Simple planning + careful sensing integration can be surprisingly effective for a bounded, known-layout environment
+Going into this I mostly understood ROS2 conceptually — by the end I actually understood it. A few things that stuck:
+
+**ROS2 fundamentals clicked through debugging.** I couldn't just skim the docs; I had to figure out why my subscriptions were silently receiving nothing (wrong QoS), why my coordinate system drifted across runs (using raw odometry instead of locking a local frame), and why the robot kept oscillating at obstacles (no hysteresis, no clear-count). Each of those bugs taught me something I wouldn't have gotten from reading alone.
+
+**LiDAR data is messier than it looks.** Before building the obstacle logic I had to sanitize every scan — NaN, inf, and sub-3cm readings all show up on a real sensor and will break anything downstream if you don't handle them.
+
+**Sim-to-real is a real gap.** Gains and thresholds that worked perfectly on The Construct needed retuning on the physical robot. Odometry drifts differently, the sensor has more noise, and the floor has friction. You have to go back and tune on hardware regardless of how clean your sim tests are.
+
+**Reactive avoidance only works if you're disciplined about state.** The BYPASS state machine looks simple on paper but it took several iterations to get right — especially making sure the robot always resumed its original goal after clearing an obstacle, not a stale intermediate heading.
 
 ---
 
