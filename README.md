@@ -26,13 +26,13 @@ The interesting part was getting the TSP planner and the reactive obstacle avoid
 
 ## Demo
 
+**Physical testing on TurtleBot3** — table set {1, 3, 6}, two obstacles encountered:
+
+![Physical Testing](assets/physical_testing.jpg)
+
 **Simulation (The Construct)**
 
 ![Simulation Steps](assets/simulation_steps.png)
-
-**Physical testing on TurtleBot3**
-
-![Physical Testing](assets/physical_testing.jpg)
 
 ---
 
@@ -106,11 +106,47 @@ Testing ran in two phases.
 
 **Simulation** on The Construct's TurtleBot3 environment let me validate the navigation logic and tune BYPASS parameters before touching real hardware. I could easily place obstacles, pick table sets, and verify that the robot always resumed its original goal after avoidance.
 
-**Physical testing** on a TurtleBot3 Burger used foam tiles as table markers and foam boxes as obstacles, in a lab open space. Runs were logged with table set {1, 3, 6}.
+![Simulation Steps](assets/simulation_steps.png)
 
-The robot navigated to each table in TSP-optimal order, encountered obstacles on two legs (including the return trip), bypassed them cleanly, and returned to origin without user input. The main differences from simulation were LiDAR noise at range and odometry drift on longer runs — both required some threshold and gain tuning relative to the simulation-tuned values.
+---
+
+**Physical testing** on a TurtleBot3 Burger used foam tiles as table markers and foam boxes as obstacles in a lab open space. The runs below used table set {1, 3, 6}.
+
+The robot selects the TSP-optimal order and heads to the first table:
+
+![Heading to Table 1](assets/nav_to_table1.jpg)
+
+After the first delivery it moves on to the next table without any user input:
+
+![Heading to Table 3](assets/nav_to_table3.jpg)
+
+On the way to Table 6 it picks up an obstacle in its front LiDAR window:
+
+![Obstacle Detected](assets/obstacle_detected.jpg)
+
+It enters BYPASS, turns toward the clearer side, and arcs around:
+
+![Obstacle Avoidance](assets/obstacle_avoidance.jpg)
+
+Once the path is clear it resumes Go-to-Goal toward the original target:
+
+![Path Resumed](assets/obstacle_cleared.jpg)
+
+After finishing all deliveries it heads back to the kitchen — and hits another obstacle on the return leg:
+
+![Obstacle Detected on Return](assets/obstacle_detected_return.jpg)
+
+Same BYPASS logic handles it:
+
+![Avoiding on Return](assets/obstacle_avoiding_return.jpg)
+
+It resumes and returns to origin cleanly:
 
 ![Return to Origin](assets/return_to_origin.jpg)
+
+The main differences from simulation were LiDAR noise at range and odometry drift on longer runs — both required threshold and gain retuning compared to simulation-tuned values.
+
+![Physical Testing](assets/physical_testing.jpg)
 
 ---
 
